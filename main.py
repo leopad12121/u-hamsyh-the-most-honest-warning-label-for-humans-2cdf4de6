@@ -43,6 +43,12 @@ def write_entry(text, out_dir):
     target = Path(out_dir) / GATE["out_name"]
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text, encoding="utf-8")
+    round_trip = target.read_text(encoding="utf-8")
+    if round_trip != text:
+        raise SystemExit(
+            "write verification failed: %s read back %r, expected %r"
+            % (target, round_trip, text)
+        )
     return target
 
 
